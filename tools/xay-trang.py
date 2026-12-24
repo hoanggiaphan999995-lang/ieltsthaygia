@@ -147,7 +147,8 @@ article table{border-collapse:collapse;display:block;overflow-x:auto;margin-bott
 .ask{background:var(--card);padding:clamp(22px,4vw,36px);margin:48px 0 0}.ask p{margin-bottom:16px}
 #tim{font:inherit;width:min(100%,460px);padding:12px 14px;border:2px solid var(--ink)}
 .crumb{font-size:16px;margin-bottom:18px!important}
-@media(max-width:720px){body{padding-bottom:0}.placard{right:var(--pad)}}
+@media(max-width:900px){nav .mess{position:fixed;right:14px;bottom:14px;z-index:6}}
+@media(max-width:720px){.placard{right:var(--pad)}}
 '''
 
 NAV = f'''<nav aria-label="Mục lục">
@@ -218,6 +219,9 @@ def o(x, lazy=True, alt=None):
 GIU = {"p", "h2", "h3", "h4", "ul", "ol", "li", "strong", "em", "u", "blockquote", "a", "br", "table", "tbody", "tr", "td", "th", "sup", "sub", "pre", "figure", "img", "figcaption"}
 DOI = {"about": "/#gioi-thieu", "contact": "/#lien-he", "thu-vien-anh": "/#album", "anh-hoc-vien-thanh-cong": "/#album", "community-contributions": "/#album", "luu-but": "/#thu", "clips": "/#clip"}
 
+# Phiếu điểm, visa, hồ sơ có thông tin riêng của học viên: không đăng lại
+BO = set("00d61871f905487c 0f5cac456bff4758 15daf1053d8f42de 1ea46d34b9d24a63 2674a447d3f546f1 27e48902a32f4bc6 30daef3c58ad4a0b 325cfb6d84b2416a 3704519b2cfa4e72 43bc5335db3f436d 47c4c9639f9a4886 5389530a65df4e13 556184b1c3fa45a6 5c72885403a74c5f 686cbcd0df164637 69b9665171ff44ff 78e7cea537d64d05 7fd05106c39845b1 822bdabe518c4c00 8c8dd11d8e9e444d 8faf26d355ad4d6e 941507d1ee814609 96a9c92aec4b40e9 981c95cdfa8c49c1 a2ab5fa826c342b8 a604758a9d2d4776 aacd2f5a01ed4cd8 b1e2cc391f27427c c41f27f896514cf9 ec061d4aaf944992 ec3b45cf258f49b0 fd0de6ab0e2e43d4 3eda1cd65fda40aa a07f84dade8543af".split())
+
 def link(h):
     h = h.strip()
     m = re.match(r"https?://(?:www\.)?(?:thaygia\.wixsite\.com/ieltsthaygia|ieltsthaygia\.com)(/[^?#]*)?", h)
@@ -242,7 +246,7 @@ def lam_sach(goc, title, bo):
         par = im.find_parent("wow-image")
         mid = media_id(im.get("src")) or media_id(im.get("data-pin-media")) or media_id(str(par.attrs) if par else "")
         im_alt = (im.get("alt") or "").strip()
-        if not mid or re.search(r"_([0-9a-f]{32})", mid).group(1) in bo: im.decompose(); continue
+        if not mid or re.search(r"_([0-9a-f]{32})", mid).group(1)[:16] in bo: im.decompose(); continue
         try:
             f = f"anh/blog/{re.search(r'_([0-9a-f]{32})', mid).group(1)[:16]}.jpg"
             w, h = tai(mid, f, 1000)
@@ -267,6 +271,12 @@ def lam_sach(goc, title, bo):
         else: x.unwrap()
     for x in reversed(goc.find_all(["strong", "em", "u", "p", "h2", "h3", "h4", "li", "blockquote", "a", "figcaption", "figure", "ul", "ol"])):
         if not x.get_text(strip=True).strip("\u200b\ufeff") and not x.find("img"): x.decompose()
+    for x in goc.find_all(["ul", "ol"]):
+        if x.find("img") and not x.get_text(strip=True):
+            for li in x.find_all("li"): li.unwrap()
+            x.unwrap()
+    for x in goc.find_all("img"):
+        if not x.find_parent("figure"): x.wrap(BeautifulSoup("", "html.parser").new_tag("figure"))
     return re.sub(r"(<br/?>\s*){3,}", "<br><br>", goc.decode_contents()).strip(), dau
 
 def bai(url, bo):
@@ -289,7 +299,7 @@ def bai(url, bo):
     if len(desc) < 50: desc = chu
     if len(desc) > 158: desc = desc[:155].rsplit(" ", 1)[0].rstrip(" ,.;:") + "…"
     bia = media_id(json.dumps(ld.get("image", ""))) or media_id(og("og:image"))
-    if bia and re.search(r"_([0-9a-f]{32})", bia).group(1) not in bo:
+    if bia and re.search(r"_([0-9a-f]{32})", bia).group(1)[:16] not in bo:
         try:
             f = f"anh/blog/{re.search(r'_([0-9a-f]{32})', bia).group(1)[:16]}.jpg"; tai(bia, f, 1000); dau = "/" + f
         except Exception as e: LOI.append(f"bìa {bia}: {e}")
@@ -320,7 +330,7 @@ let x0;$("stage").ontouchstart=e=>x0=e.touches[0].clientX;$("stage").ontouchend=
 '''
 
 def main():
-    D = json.load(open("tools/anh.json", encoding="utf-8")); bo = set(D.get("bo", []))
+    D = json.load(open("tools/anh.json", encoding="utf-8")); bo = {x[:16] for x in D.get("bo", [])} | BO
     A = {k: hinh_nhom(D[k], v[1], v[2], v[4]) for k, v in NHOM.items()}
     A["nam"] = hinh_nhom(D["nam"], "thay-gia-qua-cac-nam", "Thầy Gia và học viên", 1000)
     A["thu"] = hinh_nhom(D["thu"], "thu-hoc-vien", "Thư tay học viên gửi Thầy Gia", 1600)
