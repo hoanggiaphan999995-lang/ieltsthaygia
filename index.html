@@ -3,18 +3,174 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IELTS Thầy Gia</title>
-<meta name="description" content="Thầy Gia - luyện thi IELTS, CELPIP, CAEL và tiếng Anh giao tiếp.">
-<link rel="canonical" href="https://thaygia.wixsite.com/ieltsthaygia">
-<script>
-  var p = location.pathname.replace(/\/(index|404)\.html$/, "/").replace(/\/+$/, "");
-  location.replace("https://thaygia.wixsite.com/ieltsthaygia" + p + location.search + location.hash);
-</script>
-<noscript><meta http-equiv="refresh" content="0; url=https://thaygia.wixsite.com/ieltsthaygia"></noscript>
-<style>body{font:18px/1.6 system-ui,sans-serif;text-align:center;padding:20vh 20px;color:#14213d}a{color:#0b5cad}</style>
+<title>IELTS Thầy Gia | IELTS, CELPIP và tiếng Anh giao tiếp</title>
+<meta name="description" content="Thầy Gia dạy IELTS, CELPIP và tiếng Anh giao tiếp tại Việt Nam và Canada từ 2005.">
+<meta property="og:title" content="IELTS Thầy Gia">
+<meta property="og:description" content="IELTS, CELPIP và tiếng Anh giao tiếp, từ 2005.">
+<meta property="og:image" content="https://static.wixstatic.com/media/c9a58d_2ce50f85d3e4498c9274b7b7c2fdb56e~mv2.jpg/v1/fit/w_1200,h_800,q_80/a.jpg">
+<link rel="canonical" href="https://ieltsthaygia.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10294d;--wall:#bfe3f2;--card:#ffe600;--red:#d3161f;--frame:#17243a;--white:#fff;--gap:clamp(8px,1.2vw,16px);--pad:clamp(18px,5vw,72px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--white);color:var(--ink);font:400 18px/1.6 Archivo,Arial,sans-serif}
+img{display:block;width:100%;height:100%;object-fit:cover}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+h1,h2{font-stretch:75%;font-weight:900;line-height:1.12;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,60px)}
+p{margin:0;max-width:62ch}
+nav{position:sticky;top:0;z-index:5;background:var(--white);display:flex;gap:4px 24px;align-items:center;padding:10px var(--pad);overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav a{text-decoration:none;padding:6px 0;font-weight:500}
+nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+nav .mess{margin-left:auto}
+.mess{background:var(--red);color:#fff;font-weight:700;padding:10px 18px!important;text-decoration:none;display:inline-block}
+.mess:hover{background:#a90f17;text-decoration:none!important}
+
+/* Bức tường ảnh trong lớp học */
+.hero{position:relative;background:var(--wall);height:min(86svh,820px);min-height:560px;overflow:hidden}
+.wall{display:flex;flex-wrap:wrap;gap:clamp(10px,1.6vw,22px);padding:clamp(10px,1.6vw,22px);width:112%;margin-left:-6%}
+.wall button{--h:clamp(120px,14vw,205px);flex:var(--r) 1 calc(var(--r)*var(--h));height:var(--h);padding:clamp(4px,.6vw,9px);background:#fff;border:clamp(4px,.6vw,8px) solid var(--frame)}
+.placard{position:absolute;left:var(--pad);bottom:clamp(24px,6vh,64px);background:var(--card);padding:clamp(20px,3vw,40px) clamp(22px,3.6vw,52px);transform:rotate(-2deg);max-width:min(560px,calc(100% - 2*var(--pad)))}
+.placard h1{color:var(--red);font-size:clamp(44px,6vw,84px);text-transform:uppercase;line-height:1.08}
+.placard p{font-weight:600;font-size:clamp(17px,1.7vw,22px);margin-top:10px}
+
+section{padding:clamp(56px,8vw,112px) var(--pad)}
+.head{display:grid;gap:14px;margin-bottom:clamp(24px,3vw,40px)}
+
+.intro{display:grid;grid-template-columns:minmax(200px,340px) 1fr;gap:clamp(24px,5vw,72px);align-items:center}
+.intro .me{aspect-ratio:.86;background:#fff;padding:10px;border:8px solid var(--frame)}
+.intro p+p{margin-top:16px}
+.intro h2{margin-bottom:18px}
+
+.years{padding-right:0;padding-top:0}
+.strip{display:flex;gap:clamp(14px,2vw,28px);overflow-x:auto;padding:4px var(--pad) 18px 4px;scroll-snap-type:x proximity}
+.strip figure{margin:0;flex:0 0 min(78vw,520px);scroll-snap-align:start}
+.strip button{display:block;width:100%;aspect-ratio:16/10;padding:0;border:0;background:var(--wall)}
+.strip b{display:block;font-stretch:75%;font-weight:900;font-size:40px;line-height:1.2;color:var(--red);margin-top:10px}
+
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{background:none;border:2px solid var(--ink);padding:8px 16px;font-weight:600}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.grid{display:flex;flex-wrap:wrap;gap:var(--gap)}
+.grid button{--h:clamp(130px,19vw,260px);flex:var(--r) 1 calc(var(--r)*var(--h));height:var(--h);padding:0;border:0;background:var(--wall);max-width:calc(var(--r)*var(--h)*1.5)}
+.about-tab{min-height:3.2em}
+
+.letters{background:var(--wall)}
+.letters .grid{gap:clamp(14px,2.4vw,34px);justify-content:center}
+.letters .grid button{--h:clamp(210px,26vw,360px);background:#fff;flex-grow:0;max-width:100%}
+
+.clips{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:28px clamp(14px,2vw,28px)}
+.clip{padding:0;border:0;background:none;text-align:left;display:block;line-height:1.4;font-weight:500}
+.clip span{display:block;position:relative;aspect-ratio:16/9;margin-bottom:10px;background:var(--frame);overflow:hidden}
+.clip span:after{content:"";position:absolute;inset:0;margin:auto;width:64px;height:46px;background:var(--red) linear-gradient(#fff,#fff) no-repeat 0 0/0;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.clip span:before{content:"";position:absolute;z-index:1;inset:0;margin:auto;width:18px;height:22px;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}
+
+.fee{padding-top:0}
+.fee div{border:4px solid var(--ink);padding:clamp(22px,4vw,48px);display:grid;gap:12px}
+.fee strong{font-stretch:75%;font-weight:900;font-size:clamp(28px,4vw,46px);line-height:1.15}
+
+footer{background:var(--card);padding:clamp(48px,7vw,96px) var(--pad);display:grid;gap:20px;justify-items:start}
+footer h2{color:var(--red)}
+footer .mess{font-size:20px;padding:14px 26px!important}
+
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--frame);color:#fff}
+dialog::backdrop{background:var(--frame)}
+.box{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px}
+.bar button{background:none;border:2px solid #fff;color:#fff;padding:8px 16px;font-weight:600}
+dialog :focus-visible{outline-color:var(--card)}
+#stage{display:grid;place-items:center;min-height:0;padding:0 10px}
+#stage img{object-fit:contain;min-height:0}
+#stage iframe{width:min(100%,1200px);aspect-ratio:16/9;max-height:100%;border:0}
+@media(max-width:720px){
+ .intro{grid-template-columns:1fr}.intro .me{max-width:260px}
+ nav .mess{position:fixed;right:14px;bottom:14px;z-index:6}
+ .wall{width:150%;margin-left:-25%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-<p>Đang chuyển đến trang của Thầy Gia…</p>
-<p><a href="https://thaygia.wixsite.com/ieltsthaygia">Bấm vào đây nếu trang không tự chuyển</a></p>
+<header class="hero" id="top">
+  <div class="wall" id="wall"></div>
+  <div class="placard"><h1>IELTS Thầy Gia</h1><p>IELTS, CELPIP và tiếng Anh giao tiếp, từ 2005</p></div>
+</header>
+<nav aria-label="Mục lục">
+  <a href="#gioi-thieu">Giới thiệu</a><a href="#album">Hình ảnh</a><a href="#thu">Thư học viên</a><a href="#clip">Clip</a><a href="#hoc-phi">Học phí</a>
+  <a class="mess" href="https://m.me/ieltsthaygiaonline">Nhắn Messenger</a>
+</nav>
+<main>
+<section class="intro" id="gioi-thieu">
+  <div class="me"><img id="me" alt="Chân dung Thầy Gia"></div>
+  <div>
+    <h2>Thầy Gia là ai?</h2>
+    <p>Thầy Gia dạy IELTS, CELPIP và tiếng Anh giao tiếp tại Việt Nam và Canada từ 2005. Các lớp IELTS học online qua Google Class, do Thầy Gia trực tiếp dạy.</p>
+    <p>Không niềm vui nào hơn khi học viên vẫn luôn nhớ về lớp học và Thầy Gia.</p>
+  </div>
+</section>
+<section class="years" id="nam"><div class="head"><h2>Lớp học qua các năm</h2></div><div class="strip" id="strip" tabindex="0" role="group" aria-label="Hình theo năm, kéo ngang để xem"></div></section>
+<section id="album" style="padding-top:0">
+  <div class="head"><h2>Hình ảnh</h2><div class="tabs" id="tabs"></div><p class="about-tab" id="tabnote"></p></div>
+  <div class="grid" id="grid"></div>
+</section>
+<section class="letters" id="thu"><div class="head"><h2>Thư học viên</h2><p>Bấm vào từng lá để đọc.</p></div><div class="grid" id="letters"></div></section>
+<section id="clip"><div class="head"><h2>Học viên chia sẻ</h2></div><div class="clips" id="clips"></div></section>
+<section class="fee" id="hoc-phi"><div>
+  <h2>Học phí tham khảo</h2>
+  <strong>Từ 5.000.000đ một khóa IELTS online</strong>
+  <p>Học phí thay đổi theo khóa và nhu cầu của từng bạn. Nhắn Messenger để Thầy Gia tư vấn.</p>
+</div></section>
+</main>
+<footer id="lien-he">
+  <h2>Nhắn tin cho Thầy Gia</h2>
+  <p>Hỏi về lớp học, lịch học hay kiểm tra đầu vào, bạn cứ nhắn qua Messenger.</p>
+  <a class="mess" href="https://m.me/ieltsthaygiaonline">Nhắn Messenger</a>
+  <p><a href="https://www.facebook.com/ieltsthaygiaonline/">Trang Facebook</a> &nbsp; <a href="https://thaygia.wixsite.com/ieltsthaygia/blog-ielts">Blog IELTS</a></p>
+</footer>
+<dialog id="dlg" aria-label="Xem hình"><div class="box">
+  <div class="bar"><span id="cap"></span><button id="close">Đóng</button></div>
+  <div id="stage"></div>
+  <div class="bar"><button id="prev">Hình trước</button><button id="next">Hình sau</button></div>
+</div></dialog>
+<script>
+// Mỗi hình: "mã:tỉ lệ rộng/cao". Muốn thêm hình thì thêm một dòng vào nhóm tương ứng.
+const A={
+nam:["767c351b5ba743dab2b1216fde99d53a~mv2.png:1.79","2ce50f85d3e4498c9274b7b7c2fdb56e:1.79","7ae580c94049445b921e336024fadfa8:1.6","ac713e911d094287b6ffdbf9617ec370~mv2.png:1.79","3233f5baa8c94db29a5a1e6fdfde0bdf~mv2.png:2.63","91af60a5fdf149e388188f6a8ce659f3:1","e537d65f38a04aac80f1acc101c53588:1.79"],
+lop:["e0da283a7b14408a808d674d6a389124:2.35","00ca1ef5525f4c1c89d4bdffb3ee43c5:1.33","3ecbe1a6559642a8947a780cf04bd8e1~mv2_d_2048_1365_s_2.jpg:1.5","0def32c2b778477b9842b9190083a000~mv2_d_2048_1365_s_2.jpg:1.5","019bbe301ffe4e028bff9ffca64b0cad~mv2_d_2048_1365_s_2.jpg:1.5","358b7d995a2d41efac324af3f358a5c7:1.59","e27c9a41eadd47df950035a722977cff:1.5","a27d24_344cd073398947b1831e10964eaeedbc:1.5","ed77e294427548e5b96d6dc5c45a778a~mv2_d_2048_1365_s_2.jpg:1.5","6886727eb34a46fa8f64630b7debae71:1.79","2771a3a2d8d248708ec453b7ba99e990:1.79","ba7bf79ffb4e479382f4052ef4dfd8c5~mv2_d_3199_2132_s_2.jpg:1.5","bb321d7541c243a6ac5c2ede018c935e~mv2_d_5472_3648_s_4_2.jpg:1.5","98a8c486f610486ca99bc54439e4a719~mv2_d_2736_1824_s_2.jpg:1.5","58fe18954cc8499681848893303b685d~mv2_d_2048_1365_s_2.png:1.5","4e6d302c41874c4c85983071988c6177~mv2_d_2048_1365_s_2.png:1.5","d390b4cdd01349a8bd3d547fb6cd8b1a:1.5"],
+hv:["887af112f17847ae9a8300570933cbfb:1.71","60d21cf7ca094aeca3eecbe224536dde:1.5","d3a497b0600244398e5c9efbe9cdbdb0~mv2.png:1.79","cd1a38edac3441fb9f13c6b18d7e5fa0~mv2.png:.76","e027493bd5a74d60ad3281321c1df6c3~mv2_d_2048_1489_s_2.png:1.38","97d0b62b1f5142d39ff86a465b4ef9bb~mv2_d_2048_1402_s_2.png:1.47","365357f7a61e4add8c7fe25f1d3e6658~mv2_d_2048_1367_s_2.jpg:1.5","bb2d02367f4d461b87e6ae2c2682b24e:1.79","e01feae720fa4619be686a1161710aa7:1.5","22e1417ccdd74dd4bbaf6dd614a130f3:1.48","6c22c06315094957bd6a020ae4a571bb:1.5","05ea4e6f0f364ab5b1bcc5eb844b59d8~mv2_d_1424_2048_s_2.png:.69","119f969442614aabb7406333652bef1b:.66","1b582578cb1d4004a0524bd56d58ed1b:.71","b7b12956863d42bb86c0a8ac6250ffd5:.75","f347fd4a1bc1449fa807787de951f65d:.75","ca5d390640c64197a785aed783495872:.75","4153633531e242e683e5ef82d7320e82~mv2_d_2048_1365_s_2.jpg:1.5","ba8d44302e8f419489eea640246b6eaa~mv2_d_1365_2048_s_2.jpg:.66","7edadaccea524b7d8fdcd823e9ea7797~mv2_d_1365_2048_s_2.jpg:.66","472284fb7e4b4ccd9f2843396fce1249~mv2_d_1365_2048_s_2.jpg:.66","f6c96e914d0f484fb77242706fbd3a06~mv2.png:1.5","74a30ae442264e4eb54429d206cfded2:1.68","62bd48bdea1f4105b4a211d904c1074a:1.65","a27d24_4643823a6615404ba334c425f7d5c7d4:1.5","21b20580f309400b971c2791bcd6622a:1.68","b1c04f0c5403405789d21a0be68e0b7c:1.79","902d41189ac146498e64092401604c76:.66","18057a9a8fd5410f90e03ff47fad025b~mv2.png:1.33","3bc3dee6b76d4fb48f6c36acfa0f9af7~mv2_d_2048_1365_s_2.jpg:1.5","ed2b81cedee345c9b1131de749a0c55d~mv2_d_2048_1228_s_2.jpg:1.68","806b8401737c497198372d0f50aed7f7:1.79","5a7ecc60d7b9430196c17f51193ecb38:1.43","f44aa1ce98224ea8952caf65c1797f93:1.79","9c08bc6c88bc4651813b286c10ca93c0~mv2_d_2048_1365_s_2.jpg:1.5"],
+ca:["4a71eb6a649e498484c5174938bcbbd6:1.5","699dcf4fbcb04e63ad8ca90dc0e8fff8:1","470e0fc34d2548f197718a2778f8791d:1","0c3c1f6803414f798a0018d0b638c7b5:1","fec5d3e0cee64286843eea30fb1e58d1:1","5369d867275443bca5dda56995b6e41d:1","047a1fa43b214f4b81dffdb52c413d0b:1.79","28d28840950c4af2bf09ce1d4d125d59:.56","4185d3c463ce42959eab1c32a6615601:1.5","055903a1191942a5840cb9b15c2d49e1:1","a225cdbcfa14464d9e744bc6fc5c0faa:1","ea669eaa018c4b38acfb81860e32627d:1","a663f92b54374e45a788bf8e6210eb7f:1","7b7b5609f71240d1afc64cc895825e0e:1","4bc2b5151747485bbe275a3bda7ca741:1","7c605a5d88614593b51cbebc2529b313:1.5"],
+di:["6e71f838cb524dc3ac5e0f4187ea3bad:1.5","41c8f430cb7b40eab49f1cf07c52a535:1.5","5432cc9aa4bf49829d6d71bddb138d58:1.5","70b33e28f48946bbb1dcf7194b98496c:1.5","959e2a3a868c46c19a2c1caf70d7d84f:1.69","a9125a06ed774ad189a7e863964197ad:1.5","396e38eaac2d4e94b2d245288ec7b577:1.5","1c64babef5c34a87bd18eae600071c91:1.5","8f38451fc0da49b498000edccf9c4b47:1.5","9312e7fbf959487b9d1d45480475bcf5:.66","b94f2dff619c42f7820f99ac1e8dd45e:1.5","96fec49c30f64cbc99b21215b5d2d5fe:1.5","60cb6cefe4154d23bca86752315ff715:.66","00e64538c4604a51a146aaf94a87f7c3:1.5","7c34cdb92aba4f42b0bcd3b848d209fd:1.5","2a162e49ffcc441693a27488b752f3cc:1.5","cb220a51dd4241c5906c46bb33bc446b:1.46","f8ce7d39af3c418383f64740ee849652:1.5","3a428344a8cd4541a684083ee7deed0b:1.5","3082ea0a21ed4209b099d712d2ef479e:1.5","38bfb9d8eb014d44b3e762f1ca5cf5f5:1.5","328956f3397c4da190472af9412c8ce0:1.5","1514ee1c4b6d4a3983e27bf5ca8f49d0:1.5"],
+thu:["88c0b603dafe4be88e89c0964a18b0b0:1.24","da1fc1ac1bb84c6899c58d40687008b4:.66","e400eb05e2734d928bb8ef755b7b4848:1.05","595f3b6191d440bf91b88abc3ba071c9:.73","1d35286a2b2946a7b06855c07c8239fe:.75","1daa57d4663b43648ce2268dd29f81f8:.75","916ac013d35a4aefb11b18b0ca5309a0~mv2.jpeg:.75"]};
+const NAM=[["2017","Lớp CES 2017, Việt Nam"],["2019","Lớp IELTS ở Việt Nam"],["2021","Cùng học viên quốc tế ở Canada"],["2022","Lớp học ở Canada"],["2023","Tháng 12, Canada"],["2024","Tháng 12, Canada"],["2025","Tháng 6, Canada"]];
+const NHOM={lop:["Lớp học ở Việt Nam","Lớp học vui vẻ, đầy ắp tiếng cười, nhưng luôn kỷ luật và nghiêm túc."],hv:["Học viên đạt điểm","Những tấm bảng vàng trao cho học viên đạt và vượt cam kết."],ca:["Ở Canada","Lớp tiếng Anh và những ngày đáng nhớ ở Canada."],di:["Những chuyến đi","Áo xanh, bong bóng và những phần quà mang đến cho bà con."]};
+const CLIP=[["vzQZYb6AyJw","Vui mừng đạt IELTS 6, đi Úc (9/2019)"],["Na4SD1Q9TcY","Minh Duy Trần, người nông dân Trà Vinh, đạt IELTS đi Canada (7/2019)"],["rx9nx6EMAaY","Học viên từ Florida phát biểu cuối khóa (6/2019)"],["-F8dsvkx2wM","Từ Trà Vinh lên học IELTS đi Canada"],["jfFqO2zvfSQ","Đầu bếp học IELTS đi Úc (5/2019)"],["cDTHTVOE3LE","Ngọc Ngô, 7.5 IELTS, chia tay lớp"],["nYKw3raR7vE","Hân Vương kể về khóa IELTS 20 ngày"],["7DHHgkCUzpQ","Du học sinh Canada lớp 11 về học hè (5/2019)"],["xblCj65VImk","IELTS 7.0 với Listening và Reading 8.0 nhờ tự học"],["7mclSdHakaA","IELTS Listening 9.0 trong 4 phút"],["6V3-e0qDY2Y","16 phút về IELTS (2019)"],["qReJ0dnbDgY","Một bài nói Speaking có chuẩn bị (2018)"]];
+const $=i=>document.getElementById(i);
+const src=(s,n)=>{let k=s.slice(0,s.lastIndexOf(":"));if(!/^[0-9a-f]{6}_/.test(k))k="c9a58d_"+k;if(!k.includes("~"))k+="~mv2.jpg";return "https://static.wixstatic.com/media/"+k+"/v1/fit/w_"+n+",h_"+n+",q_80/a.jpg"};
+const ratio=s=>s.slice(s.lastIndexOf(":")+1);
+let list=[],at=0;
+function tile(set,i,cap,lazy=true){const b=document.createElement("button");b.style.setProperty("--r",ratio(set[i].s));b.setAttribute("aria-label","Phóng to: "+cap);const m=new Image();if(lazy)m.loading="lazy";m.alt=cap;m.src=src(set[i].s,700);b.append(m);b.onclick=()=>show(set,i);return b}
+const mk=(k,name)=>A[k].map((s,i)=>({s,cap:name+", hình "+(i+1)+" trên "+A[k].length}));
+const sets={thu:mk("thu","Thư tay của học viên")};for(const k in NHOM)sets[k]=mk(k,NHOM[k][0]);
+const years=A.nam.map((s,i)=>({s,cap:NAM[i][0]+", "+NAM[i][1]}));
+const wall=[years[1],sets.hv[0],sets.lop[3],years[6],sets.di[1],sets.hv[3],sets.lop[4],sets.ca[0],sets.hv[16],sets.lop[2],years[4],sets.hv[6],sets.di[7],sets.lop[6],sets.hv[13],years[3],sets.hv[4],sets.ca[6],sets.lop[5],sets.hv[25]];
+wall.forEach((x,i)=>$("wall").append(tile(wall,i,x.cap,false)));
+$("me").src=src("27ef3121027a4e33813ed087fad7aae7:.86",800);
+years.forEach((x,i)=>{const f=document.createElement("figure"),c=document.createElement("figcaption");c.innerHTML="<b>"+NAM[i][0]+"</b>"+NAM[i][1];f.append(tile(years,i,x.cap),c);$("strip").append(f)});
+sets.thu.forEach((x,i)=>$("letters").append(tile(sets.thu,i,x.cap)));
+function pick(k){[...$("tabs").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));$("tabnote").textContent=NHOM[k][1];$("grid").replaceChildren(...sets[k].map((x,i)=>tile(sets[k],i,x.cap)))}
+for(const k in NHOM){const b=document.createElement("button");b.dataset.k=k;b.textContent=NHOM[k][0]+" ("+A[k].length+")";b.onclick=()=>pick(k);$("tabs").append(b)}
+pick("lop");
+CLIP.forEach(([id,t])=>{const b=document.createElement("button");b.className="clip";b.innerHTML='<span><img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg"></span>'+t;b.onclick=()=>{const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1";f.allow="autoplay; encrypted-media; fullscreen";f.title=t;$("prev").hidden=$("next").hidden=true;$("cap").textContent=t;$("stage").replaceChildren(f);list=[];$("dlg").showModal()};$("clips").append(b)});
+function show(set,i){list=set;at=(i+set.length)%set.length;const m=new Image();m.alt=set[at].cap;m.src=src(set[at].s,1800);$("cap").textContent=set[at].cap;$("stage").replaceChildren(m);$("prev").hidden=$("next").hidden=false;if(!$("dlg").open)$("dlg").showModal()}
+$("prev").onclick=()=>show(list,at-1);$("next").onclick=()=>show(list,at+1);$("close").onclick=()=>$("dlg").close();
+$("dlg").onclose=()=>$("stage").replaceChildren();
+$("dlg").onkeydown=e=>{if(!list.length)return;if(e.key==="ArrowLeft")show(list,at-1);if(e.key==="ArrowRight")show(list,at+1)};
+let x0;$("stage").ontouchstart=e=>x0=e.touches[0].clientX;$("stage").ontouchend=e=>{const d=e.changedTouches[0].clientX-x0;if(list.length&&Math.abs(d)>50)show(list,at+(d<0?1:-1))};
+</script>
 </body>
 </html>
