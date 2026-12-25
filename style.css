@@ -106,3 +106,27 @@ article table{border-collapse:collapse;display:block;overflow-x:auto;margin-bott
 .crumb{font-size:16px;margin-bottom:18px!important}
 @media(max-width:900px){nav .mess{position:fixed;right:14px;bottom:14px;z-index:6}}
 @media(max-width:720px){.placard{right:var(--pad)}}
+
+/* Giao diện xanh đen, theo banner cũ có hình Thầy Gia */
+:root{--navy:#10203f;--gold:#f0c869;--card:#10203f}
+.top{position:relative;height:clamp(160px,27vw,300px);padding:0;background:linear-gradient(90deg,#120f28 50%,#12304f 50%);overflow:hidden}
+.top a{position:absolute;inset:0;font-size:0;color:transparent}
+.top a:before{content:"";position:absolute;inset:0;margin:auto;width:auto;height:100%;aspect-ratio:2200/624;left:50%;right:auto;transform:translateX(-50%);background:url(/anh/banner-thay-gia.jpg) center/100% 100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.top.nha{height:clamp(170px,30vw,380px)}
+.top h1{margin:0;font-size:0;line-height:0}
+nav{background:var(--navy);color:var(--gold)}
+nav a:hover{color:#fff}
+.mess{background:var(--gold);color:var(--navy)}
+.mess:hover,nav .mess:hover{background:#ffe09a;color:var(--navy)}
+nav .mess{color:var(--navy)}
+.hero{background:var(--navy);height:min(72svh,640px);min-height:480px}
+.wall a{border-color:#2b4470}
+.placard{background:var(--navy);border:3px solid var(--gold);transform:none;padding:18px 26px}
+.placard p{margin:0;color:var(--gold)}
+.strip b{color:#1f4e8c}
+article blockquote{border-left-color:var(--gold)}
+.ask{background:#e9f0f8}
+footer{color:#fff}
+footer h2{color:var(--gold)}
+footer a:not(.mess){color:var(--gold)}
+@media(max-width:720px){.top,.top.nha{height:40vw}.top a:before{left:44%}.placard{bottom:84px}}
