@@ -111,7 +111,7 @@ article table{border-collapse:collapse;display:block;overflow-x:auto;margin-bott
 :root{--navy:#10203f;--gold:#f0c869;--card:#10203f}
 .top{position:relative;height:clamp(160px,27vw,300px);padding:0;background:linear-gradient(90deg,#120f28 50%,#12304f 50%);overflow:hidden}
 .top a{position:absolute;inset:0;font-size:0;color:transparent}
-.top a:before{content:"";position:absolute;inset:0;margin:auto;width:auto;height:100%;aspect-ratio:2200/624;left:50%;right:auto;transform:translateX(-50%);background:url(/anh/banner-thay-gia.jpg) center/100% 100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.top a:before{content:"";position:absolute;inset:0;margin:auto;width:auto;height:100%;aspect-ratio:2200/624;left:50%;right:auto;transform:translateX(-50%);background:url(/anh/banner-thay-gia.webp) center/100% 100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 .top.nha{height:clamp(170px,30vw,380px)}
 .top h1{margin:0;font-size:0;line-height:0}
 nav{background:var(--navy);color:var(--gold)}
@@ -130,3 +130,4 @@ footer{color:#fff}
 footer h2{color:var(--gold)}
 footer a:not(.mess){color:var(--gold)}
 @media(max-width:720px){.top,.top.nha{height:40vw}.top a:before{left:44%}.placard{bottom:84px}}
+@media(max-width:720px){.top a:before{background-image:url(/anh/banner-thay-gia-1100.webp)}}
